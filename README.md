@@ -1,7 +1,6 @@
 # Wazuh XDR lab with Claude Desktop
 
-[**Avilash Bhowmik**](https://github.com/7Avi7) · MSc Cyber Security student at Robert Gordon University, Aberdeen  
-Personal SOC lab · VMware Workstation · 12–14 December 2026
+[**Avilash Bhowmik**](https://github.com/7Avi7) · 
 
 I set up Wazuh on Ubuntu to monitor a Windows Server 2019 domain controller. I traced a test file from creation to removal, wrote a decoder and a detection rule, then used Claude Desktop to review five Windows alerts through the Model Context Protocol (MCP).
 
