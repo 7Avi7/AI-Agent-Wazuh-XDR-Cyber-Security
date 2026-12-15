@@ -1,0 +1,1 @@
+https://documentation.wazuh.com/current/user-manual/ruleset/rules/rules-classification.html

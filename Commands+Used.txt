@@ -1,0 +1,100 @@
+
+--------------------------------------------------------------------
+Important Links
+--------------------------------------------------------------------
+https://github.com/gbrigandi/mcp-server-wazuh#configuration
+https://claude.com/download
+https://nodejs.org/en
+
+--------------------------------------------------------------------
+Check Wazuh Services Status
+--------------------------------------------------------------------
+systemctl status wazuh-manager
+systemctl status wazuh-indexer
+systemctl status wazuh-dashboard
+
+--------------------------------------------------------------------
+Reload Wazuh Services
+--------------------------------------------------------------------
+systemctl restart wazuh-manager
+systemctl restart wazuh-indexer
+systemctl restart wazuh-dashboard
+
+
+--------------------------------------------------------------------
+Install Requirements
+--------------------------------------------------------------------
+apt install -y curl wget unzip git cargo jq build-essential
+
+--------------------------------------------------------------------
+Install Rust Compiler
+--------------------------------------------------------------------
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+source $HOME/.cargo/env
+
+--------------------------------------------------------------------
+Build the MCP Server Executable
+--------------------------------------------------------------------
+cd /tmp
+git clone https://github.com/gbrigandi/mcp-server-wazuh.git
+cd mcp-server-wazuh
+cargo build --release --features http
+
+--------------------------------------------------------------------
+Prepare the MCP Server Executable
+--------------------------------------------------------------------
+mkdir /usr/local/bin/wazuh-mcp
+cd target/release
+cp mcp-server-wazuh /usr/local/bin/wazuh-mcp/mcp-server-wazuh
+cd /usr/local/bin/wazuh-mcp
+chmod +x mcp-server-wazuh
+
+
+----------------------------------------------------------------------------------------------------------------------------------------
+Add the Environment Variables
+
+From this part you need to be loged as a normal user, not as a root user
+----------------------------------------------------------------------------------------------------------------------------------------
+nano ~/.bash_profile
+
+export WAZUH_API_HOST=10.0.0.2
+export WAZUH_API_PORT=55000
+export WAZUH_API_USERNAME=wazuhapi
+export WAZUH_API_PASSWORD=Strong@123
+export WAZUH_INDEXER_HOST=127.0.0.1
+export WAZUH_INDEXER_PORT=9200
+export WAZUH_INDEXER_USERNAME=admin
+export WAZUH_INDEXER_PASSWORD=UQ6kCT1.+s5.RMr+dJzTr.X63O2JvYZp
+export WAZUH_VERIFY_SSL=false
+export WAZUH_TEST_PROTOCOL=https
+
+source ~/.bash_profile
+printenv
+
+--------------------------------------------------------------------
+Execute the MCP Server
+--------------------------------------------------------------------
+~/start-wazuh-mcp.sh
+
+
+--------------------------------------------------------------------
+Claude Configuration Code
+--------------------------------------------------------------------
+
+{
+  "mcpServers": {
+    "wazuh": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "http://10.0.0.2:8080/mcp",
+        "--allow-http"
+      ],
+      "env": {
+        "WAZUH_USERNAME": "wazuhapi",
+        "WAZUH_PASSWORD": "Avi@2001"
+      }
+    }
+  }
+}

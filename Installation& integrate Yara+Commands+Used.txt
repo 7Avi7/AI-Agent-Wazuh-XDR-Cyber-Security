@@ -1,0 +1,28 @@
+
+https://documentation.wazuh.com/current/proof-of-concept-guide/detect-malware-yara-integration.html
+
+43200
+
+CMD
+python -m pip install valhallaAPI
+
+sysmon64.exe -i c:\path\to\config.xml -accepteula
+
+<command>
+  <name>yara_windows</name>
+  <executable>yara.bat</executable>
+  <timeout_allowed>no</timeout_allowed>
+</command>
+
+<active-response>
+  <disabled>no</disabled>
+  <command>yara_windows</command>
+  <location>local</location>
+  <rules_id>100303,100304</rules_id>
+</active-response>
+
+
+
+Invoke-WebRequest -Uri https://secure.eicar.org/eicar_com.zip -OutFile eicar.zip
+
+Expand-Archive .\eicar.zip

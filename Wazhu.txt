@@ -1,0 +1,6 @@
+Browser: https://localhost
+
+User: admin
+Password: UQ6kCT1.+s5.RMr+dJzTr.X63O2JvYZp
+
+10.0.0.2

@@ -1,0 +1,2 @@
+Open Administration: Windows PowerShell
+Restart-Service -name wazuh

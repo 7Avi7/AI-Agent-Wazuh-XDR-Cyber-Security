@@ -1,0 +1,7 @@
+Start MCP Server: ~/start-wazuh-mcp.sh
+
+username: wazuhapi
+password: Avi@2001
+
+Wazuh Indexer: admin
+Wazuh Indexer Password: UQ6kCT1.+s5.RMr+dJzTr.X63O2JvYZp
